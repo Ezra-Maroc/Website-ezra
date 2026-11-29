@@ -55,8 +55,8 @@ const VALID = {
   situation_familiale: 'marie', nationalite_conjoint: 'Marocaine', enfants: 'oui', secteur_pro: 'Informatique',
   motivations: { sel: ['origines'], other: '' }, ascendants_marocains: 'oui', lien_parente: { sel: ['mere'], other: '' },
   documents_anciens: 'oui_dispose', type_documents: { sel: ['livret_famille', 'acte_naissance'], other: '' },
-  voyage_maroc: 'oui', residence_maroc: 'non', langues: { sel: ['francais', 'darija'], other: '' }, famille_maroc: 'oui',
-  condamnation: 'non', naturalisation_ailleurs: 'non', connu_ezra: 'reseaux', influenceur: 'aucun',
+  voyage_maroc: 'oui', residence_maroc: 'non', langues: { sel: ['francais', 'darija', 'japonais', 'chinois'], other: '' },
+  famille_maroc: 'oui', connu_ezra: 'reseaux', influenceur: 'aucun',
   complements_libre: 'Ma mère est née à Fès en 1962.\nNous avons le livret de famille.', consent_contact: 'oui', consent_conservation: 'oui',
 };
 
@@ -147,8 +147,10 @@ let session;
   check(r7.status === 400 && r7.data?.fields?.includes('nom'), `texte trop long refuse : ${JSON.stringify(r7.data?.fields)}`);
 }
 {
-  // Question masquee (celibataire -> pas de conjoint) : la reponse fournie est ignoree, pas une erreur
-  const r = await post('/intake/submit', { session, answers: { ...VALID, situation_familiale: 'celibataire', nationalite_conjoint: '<script>alert(1)</script>' }, lang: 'he' });
+  // Question masquee (celibataire -> pas de conjoint) et questions retirees envoyees par une page ouverte avant
+  // la mise a jour : reponses ignorees, pas une erreur
+  const r = await post('/intake/submit', { session, answers: { ...VALID, situation_familiale: 'celibataire', nationalite_conjoint: '<script>alert(1)</script>',
+    condamnation: 'oui', naturalisation_ailleurs: 'oui' }, lang: 'he' });
   check(r.status === 200 && r.data?.ok === true, `envoi valide : ${r.status} ${JSON.stringify(r.data)}`);
   const again = await post('/intake/submit', { session, answers: VALID, lang: 'he' });
   check(again.status === 409 && again.data?.state === 'used', `second envoi refuse (usage unique) : ${again.status} ${again.data?.state}`);
@@ -180,6 +182,9 @@ let session;
     check(rec.answers.nom === 'Benchimol' && rec.answers.nationalites.other === 'Marocaine (en cours)' && rec.lang === 'he',
       `dechiffrement avec la cle privee : ${rec.answers.prenom} ${rec.answers.nom}, ${rec.recap.length} sections`);
     check(rec.answers.nationalite_conjoint === undefined, 'reponse a une question masquee ecartee cote serveur');
+    check(rec.answers.condamnation === undefined && rec.answers.naturalisation_ailleurs === undefined &&
+      !/ondamnation|aturalisation/.test(JSON.stringify(rec.recap)), 'questions retirees (ancienne page) ecartees, jamais conservees');
+    check(JSON.stringify(rec.recap).includes('Japonais, Chinois'), 'langues japonais et chinois acceptees et dans le recapitulatif');
     let wrongAad = false;
     try { await dec(newId()); } catch { wrongAad = true; }
     check(wrongAad, 'chiffre lie a son invitation (recolle sur une autre : refuse)');

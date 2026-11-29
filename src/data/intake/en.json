@@ -281,7 +281,7 @@
       "id": "complements",
       "num": "IV",
       "title": "Additional information",
-      "intro": "A few administrative and personal details that will help us review your file.",
+      "intro": "To finish, a few last details.",
       "short": "Additional info"
     },
     {
@@ -516,7 +516,7 @@
         },
         {
           "id": "economique",
-          "text": "Professional, economic or investment opportunities"
+          "text": "Personal or professional plans in Morocco"
         }
       ]
     },
@@ -779,6 +779,14 @@
         {
           "id": "anglais",
           "text": "English"
+        },
+        {
+          "id": "japonais",
+          "text": "Japanese"
+        },
+        {
+          "id": "chinois",
+          "text": "Chinese"
         }
       ]
     },
@@ -789,50 +797,6 @@
       "required": true,
       "label": "Close family in Morocco",
       "text": "Do you have any close family members (parents, siblings, children, spouse or partner) living in Morocco?",
-      "options": [
-        {
-          "id": "oui",
-          "text": "Yes"
-        },
-        {
-          "id": "non",
-          "text": "No"
-        },
-        {
-          "id": "nrp",
-          "text": "I prefer not to answer"
-        }
-      ]
-    },
-    {
-      "id": "condamnation",
-      "section": "complements",
-      "type": "single",
-      "required": false,
-      "label": "Conviction to disclose",
-      "text": "Does your record include any conviction that it would be important for us to take into account?",
-      "options": [
-        {
-          "id": "oui",
-          "text": "Yes"
-        },
-        {
-          "id": "non",
-          "text": "No"
-        },
-        {
-          "id": "nrp",
-          "text": "I prefer not to answer"
-        }
-      ]
-    },
-    {
-      "id": "naturalisation_ailleurs",
-      "section": "complements",
-      "type": "single",
-      "required": false,
-      "label": "Naturalization application in another country",
-      "text": "Have you ever applied for naturalization in another country?",
       "options": [
         {
           "id": "oui",

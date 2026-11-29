@@ -281,7 +281,7 @@
       "id": "complements",
       "num": "IV",
       "title": "Información complementaria",
-      "intro": "Algunos datos administrativos y personales útiles para el estudio de su expediente.",
+      "intro": "Para terminar, algunos últimos detalles.",
       "short": "Complementos"
     },
     {
@@ -516,7 +516,7 @@
         },
         {
           "id": "economique",
-          "text": "Oportunidades profesionales, económicas o de inversión"
+          "text": "Proyectos personales o profesionales en Marruecos"
         }
       ]
     },
@@ -779,6 +779,14 @@
         {
           "id": "anglais",
           "text": "Inglés"
+        },
+        {
+          "id": "japonais",
+          "text": "Japonés"
+        },
+        {
+          "id": "chinois",
+          "text": "Chino"
         }
       ]
     },
@@ -789,50 +797,6 @@
       "required": true,
       "label": "Familia cercana en Marruecos",
       "text": "¿Tiene familiares cercanos (padres, hermanos, hijos, cónyuge o pareja) que residan en Marruecos?",
-      "options": [
-        {
-          "id": "oui",
-          "text": "Sí"
-        },
-        {
-          "id": "non",
-          "text": "No"
-        },
-        {
-          "id": "nrp",
-          "text": "Prefiero no responder"
-        }
-      ]
-    },
-    {
-      "id": "condamnation",
-      "section": "complements",
-      "type": "single",
-      "required": false,
-      "label": "Condena relevante",
-      "text": "¿Existe en su caso alguna condena que sea importante tener en cuenta?",
-      "options": [
-        {
-          "id": "oui",
-          "text": "Sí"
-        },
-        {
-          "id": "non",
-          "text": "No"
-        },
-        {
-          "id": "nrp",
-          "text": "Prefiero no responder"
-        }
-      ]
-    },
-    {
-      "id": "naturalisation_ailleurs",
-      "section": "complements",
-      "type": "single",
-      "required": false,
-      "label": "Solicitud de naturalización en otro país",
-      "text": "¿Ha solicitado alguna vez la naturalización en otro país?",
       "options": [
         {
           "id": "oui",

@@ -10,6 +10,10 @@ const QUESTIONS = FR.questions;
 const LISTS = FR.optionLists;
 const BY_ID = new Map(QUESTIONS.map((q) => [q.id, q]));
 const OTHER = '__other__';
+// Questions retirees le 2026-11-29 (condamnation, demande de naturalisation ailleurs) : une page ouverte avant
+// la mise a jour peut encore les envoyer. Leurs reponses sont ecartees sans etre lues ni conservees, au lieu de
+// faire refuser tout l'envoi. Tout autre champ inconnu reste refuse.
+const RETIRED = new Set(['condamnation', 'naturalisation_ailleurs']);
 
 const MAX_LEN = { text: 150, paragraph: 3000, email: 254, tel: 40, other: 120 };
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
@@ -58,7 +62,7 @@ function visible(q, clean) {
  */
 export function validateAnswers(raw, today) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { clean: {}, errors: ['format'] };
-  const keys = Object.keys(raw);
+  const keys = Object.keys(raw).filter((k) => !RETIRED.has(k));
   if (keys.length > QUESTIONS.length) return { clean: {}, errors: ['format'] };
   for (const k of keys) if (!BY_ID.has(k)) return { clean: {}, errors: ['format'] };
 

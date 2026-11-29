@@ -281,7 +281,7 @@
       "id": "complements",
       "num": "IV",
       "title": "Informations complémentaires",
-      "intro": "Quelques précisions administratives et personnelles utiles à l'instruction de votre dossier.",
+      "intro": "Pour terminer, quelques dernières précisions.",
       "short": "Compléments"
     },
     {
@@ -516,7 +516,7 @@
         },
         {
           "id": "economique",
-          "text": "Opportunités professionnelles, économiques ou d'investissement"
+          "text": "Projets personnels ou professionnels au Maroc"
         }
       ]
     },
@@ -779,6 +779,14 @@
         {
           "id": "anglais",
           "text": "Anglais"
+        },
+        {
+          "id": "japonais",
+          "text": "Japonais"
+        },
+        {
+          "id": "chinois",
+          "text": "Chinois"
         }
       ]
     },
@@ -789,50 +797,6 @@
       "required": true,
       "label": "Famille proche au Maroc",
       "text": "Avez-vous de la famille proche (parents, frères/sœurs, enfants, conjoint) résidant au Maroc ?",
-      "options": [
-        {
-          "id": "oui",
-          "text": "Oui"
-        },
-        {
-          "id": "non",
-          "text": "Non"
-        },
-        {
-          "id": "nrp",
-          "text": "Je préfère ne pas répondre"
-        }
-      ]
-    },
-    {
-      "id": "condamnation",
-      "section": "complements",
-      "type": "single",
-      "required": false,
-      "label": "Condamnation à signaler",
-      "text": "Votre dossier comporte-t-il une condamnation dont il serait important de tenir compte ?",
-      "options": [
-        {
-          "id": "oui",
-          "text": "Oui"
-        },
-        {
-          "id": "non",
-          "text": "Non"
-        },
-        {
-          "id": "nrp",
-          "text": "Je préfère ne pas répondre"
-        }
-      ]
-    },
-    {
-      "id": "naturalisation_ailleurs",
-      "section": "complements",
-      "type": "single",
-      "required": false,
-      "label": "Demande de naturalisation ailleurs",
-      "text": "Avez-vous déjà fait une demande de naturalisation dans un autre pays ?",
       "options": [
         {
           "id": "oui",
